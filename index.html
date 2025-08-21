@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Internship Opportunities</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #667eea, #764ba2);
+      --container-bg: #fff;
+      --card-bg: #f8f9ff;
+      --text-main: #222;
+      --text-sub: #555;
+      --title-color: #333;
+      --shadow: rgba(0,0,0,0.15);
+    }
+
+    body.dark {
+      --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      --container-bg: #1c1c28;
+      --card-bg: #2a2a3d;
+      --text-main: #f2f2f2;
+      --text-sub: #ccc;
+      --title-color: #fff;
+      --shadow: rgba(0,0,0,0.6);
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+      transition: background 0.5s ease, color 0.3s ease;
+    }
+
+    .container {
+      background: var(--container-bg);
+      padding: 30px;
+      border-radius: 16px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 10px 30px var(--shadow);
+      animation: fadeIn 1s ease;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+      color: var(--title-color);
+      transition: color 0.3s ease;
+    }
+
+    p.subtitle {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+      color: var(--text-sub);
+      transition: color 0.3s ease;
+    }
+
+    .internship-card {
+      background: var(--card-bg);
+      border: 1px solid #e0e0f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: transform .2s, box-shadow .2s, background 0.3s ease;
+    }
+
+    .internship-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .internship-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.4rem;
+      color: var(--title-color);
+      transition: color 0.3s ease;
+    }
+
+    .internship-card p {
+      margin: 5px 0;
+      color: var(--text-sub);
+      transition: color 0.3s ease;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      margin-top: 12px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background .3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #764ba2, #667eea);
+    }
+
+    .toggle-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: #fff;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background: linear-gradient(90deg, #764ba2, #667eea);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="toggle-btn" onclick="toggleDark()">🌙 Dark Mode</button>
+    <h1>Explore Exciting Internships</h1>
+    <p class="subtitle">Find opportunities to grow your skills and career</p>
+
+    <div class="internship-card">
+      <h2>Web Development Intern</h2>
+      <p><strong>Location:</strong> Remote</p>
+      <p><strong>Duration:</strong> 3 Months</p>
+      <p>Work on real-world web projects with a mentor.</p>
+      <a href="https://example.com/apply" class="btn">Apply Now</a>
+    </div>
+
+    <div class="internship-card">
+      <h2>Graphic Design Intern</h2>
+      <p><strong>Location:</strong> On-site (Delhi)</p>
+      <p><strong>Duration:</strong> 2 Months</p>
+      <p>Design social media creatives and brand assets.</p>
+      <a href="https://example.com/apply" class="btn">Apply Now</a>
+    </div>
+
+    <div class="internship-card">
+      <h2>Data Science Intern</h2>
+      <p><strong>Location:</strong> Remote</p>
+      <p><strong>Duration:</strong> 6 Months</p>
+      <p>Work with Python, ML models, and real datasets.</p>
+      <a href="https://example.com/apply" class="btn">Apply Now</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      const btn = document.querySelector('.toggle-btn');
+      if (document.body.classList.contains('dark')) {
+        btn.textContent = "☀️ Light Mode";
+      } else {
+        btn.textContent = "🌙 Dark Mode";
+      }
+    }
+  </script>
+</body>
+</html>
